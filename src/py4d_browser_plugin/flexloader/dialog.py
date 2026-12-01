@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import numpy as np
 import pyqtgraph as pg
@@ -31,14 +30,12 @@ from .selection import ALL_ROLES, DATACUBE_ROLES, DimensionSelection, default_ro
 from .selection import ROLE_FIXED, ROLE_FLATTENED_SCAN, default_scan_shape
 from .selection import load_preview_arrays, validate_selection
 
-if TYPE_CHECKING:
-    from py4D_browser import DataViewer
 
 
 class FlexLoaderDialog(QDialog):
-    def __init__(self, filepath: str, parent: "DataViewer"):
+    def __init__(self, filepath: str, parent: QWidget | None = None):
+        # parent is the plugin API's dialog-parent widget (api.qt_window)
         super().__init__(parent)
-        self.parent_viewer = parent
         self.filepath = filepath
         self.source: DataSource | None = None
         self.root_node: DataNode | None = None
