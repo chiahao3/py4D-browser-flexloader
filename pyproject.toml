@@ -18,7 +18,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-  "py4d-browser >= 1.5.0",
+  "py4d-browser >= 1.6.0",
   "py4dstem >= 0.14.9",
   "numpy >= 1.19",
   "h5py",
@@ -35,6 +35,7 @@ test = [
 "Homepage" = "https://github.com/chiahao3/py4D-browser-flexloader"
 "Repository" = "https://github.com/chiahao3/py4D-browser-flexloader"
 "Bug Tracker" = "https://github.com/chiahao3/py4D-browser-flexloader/issues"
+"Changelog" = "https://github.com/chiahao3/py4D-browser-flexloader/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
