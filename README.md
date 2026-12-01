@@ -35,6 +35,33 @@ python -m pip cache purge
 pip install py4d-browser-flexloader
 ```
 
+### Compatibility
+
+py4D-browser 1.6 introduced a versioned plugin API and only loads plugins that
+declare the API version they were written for, so plugin and browser versions
+must match:
+
+| py4D-browser-flexloader | py4D-browser |
+|---|---|
+| 0.1.x | ≥ 1.6.0 |
+| 0.0.x | 1.5.x (does **not** load in 1.6) |
+
+To upgrade an existing environment, upgrade the plugin; pip pulls in
+py4D-browser 1.6 with it:
+
+```bash
+pip install -U py4d-browser-flexloader
+```
+
+If you need to stay on py4D-browser 1.5.x, pin both packages:
+
+```bash
+pip install "py4d-browser-flexloader<0.1" "py4d-browser<1.6"
+```
+
+py4D-browser prints a "Skipping plugin 'chiahao3.flexloader' … does not declare
+an `api_version`" line at startup when an older plugin is paired with 1.6.
+
 ## Usage
 
 Start py4DGUI after activating the environment:
@@ -77,10 +104,30 @@ preview reads only two 2D slices from the selected HDF5/Zarr dataset:
 - an axial bright-field image from the central diffraction pixel
 
 Click **Load** to create a `py4DSTEM.DataCube` from the selected 4D subset and
-send it to py4DGUI. The raw source file is not modified. Calibration can be set
-after loading using py4DGUI's calibration tools.
+send it to py4DGUI. The raw source file is not modified. The datacube starts
+with a 1-pixel calibration in pixel units; set the real calibration after
+loading using py4DGUI's calibration tools.
+
+After loading, the status bar shows the loaded source as
+`Loaded <file>:<dataset path>`. py4D-browser 1.6's plugin API cannot set the
+window title, so the title is not updated, the same as for py4D-browser's own
+**Open Raw...**.
 
 Both grouped Zarr stores and root-level Zarr arrays are supported.
+
+## Development
+
+Install from source with the test extra and run the tests with pytest:
+
+```bash
+git clone https://github.com/chiahao3/py4D-browser-flexloader.git
+cd py4D-browser-flexloader
+pip install -e '.[test]'
+pytest
+```
+
+The plugin tests build real Qt widgets on Qt's `offscreen` platform, so no
+display server is required.
 
 ## License
 
